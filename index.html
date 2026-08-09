@@ -1,584 +1,792 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chúc mừng 20/10 💖</title>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
-  <style>
-    body {
-      margin: 0;
-      overflow: hidden;
-      background: linear-gradient(180deg, #ffe0f0, #fff0f8);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      font-family: "Poppins", sans-serif;
-    }
-
-    .falling {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 0;
-    }
-
-    /* Container chứa chữ và trái tim */
-    .heart-container {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 10;
-    }
-
-    /* Dòng chữ phía trên trái tim */
-    .heart-text {
-      color: #ff4d6d;
-      font-size: 18px;
-      font-weight: 500;
-      margin-bottom: 20px;
-      text-align: center;
-      text-shadow: 0 2px 5px rgba(0,0,0,0.1);
-      font-family: 'Dancing Script', cursive;
-      animation: textPulse 2s infinite;
-      background: rgba(255, 255, 255, 0.7);
-      padding: 10px 20px;
-      border-radius: 20px;
-      box-shadow: 0 4px 15px rgba(255, 77, 109, 0.2);
-    }
-
-    @keyframes textPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
-    }
-
-    /* Trái tim cân đối hơn */
-    .heart {
-      position: relative;
-      width: 100px;
-      height: 90px;
-      cursor: pointer;
-      animation: pulse 1.5s infinite;
-      z-index: 10;
-    }
-    .heart:before,
-    .heart:after {
-      content: "";
-      position: absolute;
-      left: 50px;
-      top: 0;
-      width: 50px;
-      height: 80px;
-      background: #ff4d6d;
-      border-radius: 50px 50px 0 0;
-      transform: rotate(-45deg);
-      transform-origin: 0 100%;
-    }
-    .heart:after {
-      left: 0;
-      transform: rotate(45deg);
-      transform-origin: 100% 100%;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.1); }
-    }
-
-    /* Lá thư được trang trí đẹp hơn - KÍCH THƯỚC NHỎ HƠN */
-    .letter {
-      position: absolute;
-      width: 350px;
-      height: 280px;
-      background: #fffaf0;
-      border-radius: 8px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.15), 
-                  inset 0 0 0 1px #fff,
-                  inset 0 0 30px rgba(255,182,193,0.2);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      opacity: 0;
-      transform: translateY(50px) scale(0.9);
-      transition: all 1s ease;
-      z-index: 5;
-      padding: 20px;
-      text-align: center;
-      overflow: hidden;
-      border: 1px solid #ffd1dc;
-    }
-
-    /* Responsive cho mobile */
-    @media (max-width: 768px) {
-      .letter {
-        width: 90vw;
-        max-width: 320px;
-        height: 65vh;
-        max-height: 450px;
-        padding: 15px;
-      }
-      
-      .heart-text {
-        font-size: 16px;
-        padding: 8px 15px;
-        margin-bottom: 15px;
-      }
-      
-      .message {
-        font-size: 14px;
-        max-height: 60vh;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .letter {
-        width: 95vw;
-        height: 70vh;
-        padding: 10px;
-      }
-      
-      .heart-text {
-        font-size: 14px;
-        padding: 6px 12px;
-      }
-      
-      .message {
-        font-size: 13px;
-      }
-    }
-
-    .letter.show {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .letter:before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 12px;
-      background: linear-gradient(90deg, #ffb6c1, #ff69b4, #ffb6c1);
-      border-radius: 8px 8px 0 0;
-    }
-
-    .letter:after {
-      content: "";
-      position: absolute;
-      bottom: 10px;
-      right: 10px;
-      width: 40px;
-      height: 40px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffb6c1' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E");
-      background-size: contain;
-      opacity: 0.3;
-    }
-
-    .letter-content {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 10px;
-    }
-
-    .letter-pattern {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-image: 
-        radial-gradient(#ffd1dc 1px, transparent 1px),
-        radial-gradient(#ffd1dc 1px, transparent 1px);
-      background-size: 20px 20px;
-      background-position: 0 0, 10px 10px;
-      opacity: 0.2;
-      z-index: 0;
-    }
-
-    /* Font chữ nhỏ hơn để chứa nhiều nội dung */
-    .message {
-      color: #8b4513;
-      font-size: 15px;
-      font-weight: 500;
-      white-space: pre-line;
-      text-align: center;
-      line-height: 1.5;
-      z-index: 1;
-      position: relative;
-      font-family: 'Dancing Script', cursive;
-      font-weight: 700;
-      max-height: 200px;
-      overflow-y: auto;
-      padding: 0 10px;
-      width: 100%;
-    }
-
-    /* Thanh cuộn tùy chỉnh cho message */
-    .message::-webkit-scrollbar {
-      width: 5px;
-    }
-
-    .message::-webkit-scrollbar-track {
-      background: rgba(255, 182, 193, 0.2);
-      border-radius: 10px;
-    }
-
-    .message::-webkit-scrollbar-thumb {
-      background: #ff69b4;
-      border-radius: 10px;
-    }
-
-    .message:before {
-      content: "";
-      position: absolute;
-      top: -15px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 60px;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, #ff69b4, transparent);
-    }
-
-    .stamp {
-      position: absolute;
-      top: 15px;
-      right: 15px;
-      width: 60px;
-      height: 60px;
-      border: 2px dashed #ff69b4;
-      border-radius: 50%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      color: #ff69b4;
-      font-size: 10px;
-      font-weight: bold;
-      transform: rotate(15deg);
-      background: rgba(255,255,255,0.7);
-    }
-
-    .stamp:before {
-      content: "20/10";
-      font-family: 'Poppins', sans-serif;
-    }
-
-    /* Đóa hoa nhỏ */
-    .small-flower {
-      position: absolute;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 30px;
-      cursor: pointer;
-      opacity: 0;
-      transition: all 0.5s ease;
-      z-index: 6;
-      animation: float 3s ease-in-out infinite;
-      filter: drop-shadow(0 0 5px rgba(255, 105, 180, 0.5));
-    }
-
-    .small-flower.show {
-      opacity: 1;
-    }
-
-    /* Đóa hoa lớn */
-    .big-flower {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(0);
-      font-size: 150px;
-      z-index: 20;
-      transition: transform 1s ease;
-      pointer-events: none;
-      filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.8));
-    }
-
-    .big-flower.show {
-      transform: translate(-50%, -50%) scale(1);
-      animation: rainbow 2s linear infinite, rotate 10s linear infinite;
-    }
-
-    /* Hiệu ứng pháo hoa */
-    .firework {
-      position: fixed;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 15;
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateX(-50%) translateY(0px); }
-      50% { transform: translateX(-50%) translateY(-10px); }
-    }
-
-    @keyframes rainbow {
-      0% { filter: hue-rotate(0deg) drop-shadow(0 0 20px rgba(255, 255, 255, 0.8)); }
-      100% { filter: hue-rotate(360deg) drop-shadow(0 0 20px rgba(255, 255, 255, 0.8)); }
-    }
-
-    @keyframes rotate {
-      0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
-      100% { transform: translate(-50%, -50%) scale(1) rotate(360deg); }
-    }
-
-    @keyframes fall {
-      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
-    }
-
-    .petal {
-      position: absolute;
-      top: -10vh;
-      font-size: 20px;
-      animation: fall linear forwards;
-      opacity: 0.7;
-    }
-
-    .fly-up {
-      animation: flyUp 1s forwards;
-    }
-
-    @keyframes flyUp {
-      0% { transform: translateY(0) scale(1); opacity: 1; }
-      100% { transform: translateY(-300px) scale(0); opacity: 0; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>So sánh nhà trọ – ĐH Mở TP.HCM Cơ sở 3 (Nhà Bè)</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--text:#152033;--muted:#687386;--line:#e1e6ef;--blue:#2563eb;--green:#087f5b;--yellow:#a16207;--red:#b42318}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1600px;margin:auto;padding:24px} .hero{padding:28px;border-radius:22px;color:#fff;background:linear-gradient(135deg,#172554,#2563eb);box-shadow:0 12px 35px #1e3a8a22}
+h1{margin:0 0 8px;font-size:30px} .hero p{margin:0;color:#dbeafe;line-height:1.5}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:18px}
+.controls{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr auto;gap:9px}
+input,select,button{height:43px;border:1px solid #d4dae5;border-radius:10px;background:#fff;padding:0 11px;font:inherit}
+button{cursor:pointer;font-weight:700;color:#1d4ed8;background:#eef2ff;border-color:#c7d2fe}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px} .stat{padding:11px 15px;border:1px solid var(--line);border-radius:12px;background:#f8fafc}
+.stat b{font-size:19px} .muted{color:var(--muted);font-size:12px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px;margin-top:14px}
+table{border-collapse:collapse;width:100%;min-width:1750px} th,td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+th{position:sticky;top:0;background:#f8fafc;z-index:2;white-space:nowrap} tr:hover td{background:#fafcff}
+.name{font-weight:800} .price{font-weight:800;color:var(--green);white-space:nowrap} .distance{font-weight:800;white-space:nowrap}
+.badge{display:inline-block;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:800} .good{background:#dcfce7;color:#166534} .ok{background:#fef3c7;color:#92400e} .neutral{background:#eef2f7;color:#475569} .bad{background:#fee2e2;color:#991b1b}
+a.btn{display:inline-block;text-decoration:none;padding:7px 10px;border-radius:8px;background:#2563eb;color:#fff;font-size:12px;font-weight:700;white-space:nowrap}
+.tip{font-size:13px;color:var(--muted);line-height:1.5}
+@media(max-width:1000px){.wrap{padding:12px}.controls{grid-template-columns:1fr 1fr}h1{font-size:23px}}
+</style>
 </head>
 <body>
+<div class="wrap">
+<section class="hero">
+<h1>🏠 Nhà trọ quanh ĐH Mở TP.HCM – Cơ sở 3 (Nhà Bè)</h1>
+<p><b>Trường:</b> Khu dân cư Nhơn Đức, xã Hiệp Phước / Nhơn Đức, H. Nhà Bè, TP.HCM · Tổng hợp danh sách trọ & KTX cho sinh viên OU.</p>
+<p style="margin-top:6px">Khoảng cách và thời gian xe máy/đi bộ trong bảng được ước tính theo vị trí thực tế đến cổng CS3. Nhấp “📍 Chỉ đường” để xem tuyến đường chính xác trên Google Maps.</p>
+</section>
 
-  <audio id="backgroundMusic" loop>
-  <source src="https://raw.githubusercontent.com/BaconBossScript/iuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu/main/music.mp3" type="audio/mpeg">
-  Trình duyệt của bạn không hỗ trợ audio
-  </audio>
+<section class="panel">
+<div class="controls">
+<input id="q" placeholder="🔎 Tìm tên, địa chỉ, tiện nghi...">
+<select id="price">
+  <option value="">Mọi mức giá</option>
+  <option value="1200000">≤ 1,2 triệu</option>
+  <option value="1800000">≤ 1,8 triệu</option>
+  <option value="2500000">≤ 2,5 triệu</option>
+  <option value="3500000">≤ 3,5 triệu</option>
+</select>
+<select id="distance">
+  <option value="">Mọi khoảng cách</option>
+  <option value="1">≤ 1 km (Đi bộ/Gần trường)</option>
+  <option value="3">≤ 3 km</option>
+  <option value="5">≤ 5 km</option>
+  <option value="8">≤ 8 km</option>
+</select>
+<select id="ac">
+  <option value="">Máy lạnh</option>
+  <option value="Có">Có</option>
+</select>
+<select id="wc">
+  <option value="">WC</option>
+  <option value="Riêng">Riêng</option>
+</select>
+<select id="trust">
+  <option value="">Độ tin cậy</option>
+  <option value="Tốt">Tốt</option>
+  <option value="Khá">Khá</option>
+</select>
+<button onclick="resetAll()">Xóa lọc</button>
+</div>
+<div class="stats">
+<div class="stat"><span class="muted">Số lượng trọ</span><br><b id="count">0</b></div>
+<div class="stat"><span class="muted">Có giá công khai</span><br><b id="priced">0</b></div>
+<div class="stat"><span class="muted">Giá thấp nhất</span><br><b id="min">—</b></div>
+<div class="stat"><span class="muted">Có đánh giá Google / Xác minh OU</span><br><b id="reviews">0</b></div>
+</div>
+</section>
 
-  <div class="falling"></div>
+<section class="panel">
+<div class="tip"><b>🔎 Dữ liệu cập nhật đầy đủ:</b> Đã tích hợp nguồn tin chính thức từ <i>Phòng Công tác Sinh viên ĐH Mở (nhatro.ou.edu.vn)</i>, các sàn BĐS uy tín (Batdongsan, Nhatot, Phongtro123, Lozido) và Google Maps quanh trục Lê Văn Lương, Nguyễn Văn Tạo, Đào Sư Tích, KDC Nhơn Đức.</div>
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Nhà trọ / Địa điểm</th><th>Địa chỉ chi tiết</th><th>Giá/tháng</th><th>Diện tích</th><th>Khoảng cách*</th><th>Thời gian*</th>
+<th>Loại / Đối tượng</th><th>Máy lạnh</th><th>Wi‑Fi</th><th>WC</th><th>Chỗ xe</th><th>Điện / Nước / Phí & Tiện ích</th><th>Uy tín</th><th>Trạng thái</th><th>Chỉ đường / Nguồn</th>
+</tr>
+</thead>
+<tbody id="body"></tbody>
+</table>
+</div>
+</section>
+
+<section class="panel">
+<h3 style="margin-top:0">🎯 Gợi ý ưu tiên cho Sinh viên OU CS3</h3>
+<ol>
+<li><b>Khu dân cư Nhơn Đức (Phòng cao cấp & KTX)</b>: Nằm ngay sát cổng trường ĐH Mở CS3 (~100m, 2 phút đi bộ). Đầy đủ thang máy, máy lạnh, wifi, siêu thị tiện lợi. Giá KTX chỉ từ 1,4 - 1,6 tr/tháng, phòng riêng cao cấp 3,5 - 4,5 tr/tháng (Nguồn PCTSV ĐH Mở).</li>
+<li><b>1651/74/5 Lê Văn Lương</b>: Phòng Full nội thất mới tinh (máy lạnh, tủ lạnh, giường nệm, bếp), khóa vân tay, miễn phí wifi / xe / máy giặt chung. Giá 3 triệu/tháng, đi xe máy tới trường chỉ 5 phút.</li>
+<li><b>489/17 Nguyễn Văn Tạo</b>: Phòng có gác cao 1,8m, WC riêng, khóa vân tay, wifi & gửi xe free, vệ sinh định kỳ. Giá từ 1,5 - 1,8 triệu/tháng.</li>
+<li><b>1697/94A & 1697/107 Lê Văn Lương</b>: Mức giá sinh viên 1,0 - 1,3 triệu/tháng, diện tích 15-20 m², gác lửng, nằm gần khu Nhơn Đức.</li>
+<li><b>Trọ Năm Hà (Wealthy House), Trọ Ngọc Ánh & Trọ Anh Mỹ (1592A Lê Văn Lương)</b>: Các địa điểm có điểm Google Maps rất cao (4.6⭐ - 4.8⭐) và đã được cộng đồng sinh viên kiểm chứng.</li>
+</ol>
+<p class="tip"><b>📌 Địa chỉ chính thức OU CS3:</b> Khu dân cư Nhơn Đức, xã Hiệp Phước, Huyện Nhà Bè, TP.HCM.</p>
+</section>
+</div>
+
+<script>
+const rooms = [
+  {
+    "name": "Phòng cao cấp KDC Nhơn Đức (Cổng ĐH Mở CS3)",
+    "address": "Khu dân cư Nhơn Đức (cách trường 100m), xã Nhơn Đức, H. Nhà Bè, TP.HCM",
+    "area": "KDC Nhơn Đức",
+    "price": 3500000,
+    "size": 25,
+    "type": "Căn hộ mini / Phòng cao cấp",
+    "gender": "Nam/Nữ",
+    "ac": "Có",
+    "wifi": "Miễn phí",
+    "wc": "Riêng",
+    "parking": "60.000đ/tháng",
+    "utilities": "Điện/nước công tơ; Bếp riêng, vòi nóng lạnh, ban công, cửa sổ, thang máy, giặt ủi, siêu thị tiện lợi, camera 24/7",
+    "trust": "Tốt",
+    "rating": "Chính thức",
+    "reviews": "Nguồn ĐH Mở",
+    "distance": "~0.1 km",
+    "time": "~2 phút đi bộ",
+    "route": "https://www.google.com/maps/dir/?api=1&destination=Khu+dan+cu+Nhon+Duc+Nha+Be",
+    "notes": "Cách trường 100m, ở 1-4 người. Nội thất đầy đủ, bảo vệ an ninh, thang máy hiện đại. Giá thuê 3,5tr - 4,5tr/tháng.",
+    "status": "Đã xác minh qua PCTSV ĐH Mở",
+    "source": "ĐH Mở TP.HCM",
+    "url": "http://nhatro.ou.edu.vn/nhatro-cho-thue/phong-tro-cho-thue"
+  },
+  {
+    "name": "Ký túc xá Sinh viên KDC Nhơn Đức (Cổng ĐH Mở CS3)",
+    "address": "Khu dân cư Nhơn Đức (cách trường 100m), xã Nhơn Đức, H. Nhà Bè, TP.HCM",
+    "area": "KDC Nhơn Đức",
+    "price": 1400000,
+    "size": 30,
+    "type": "Ký túc xá giường tầng",
+    "gender": "Nam/Nữ (Phòng riêng)",
+    "ac": "Có",
+    "wifi": "Miễn phí",
+    "wc": "Chung",
+    "parking": "60.000đ/tháng",
+    "utilities": "Bếp chung, máy lạnh, vòi nóng lạnh, ban công, cửa sổ, thang máy, dịch vụ giặt ủi, cửa hàng tiện lợi sảnh",
+    "trust": "Tốt",
+    "rating": "Chính thức",
+    "reviews": "Nguồn ĐH Mở",
+    "distance": "~0.1 km",
+    "time": "~2 phút đi bộ",
+    "route": "https://www.google.com/maps/dir/?api=1&destination=Khu+dan+cu+Nhon+Duc+Nha+Be",
+    "notes": "Mô hình KTX 32 giường, 4-6 người/phòng. Tiết kiệm chi phí tối đa cho Tân sinh viên, cách trường 2 phút đi bộ. Giá 1,4tr - 1,6tr/người.",
+    "status": "Đã xác minh qua PCTSV ĐH Mở",
+    "source": "ĐH Mở TP.HCM",
+    "url": "http://nhatro.ou.edu.vn/nhatro-cho-thue/phong-tro-cho-thue"
+  },
+  {
+    "name": "Phòng Full Nội Thất 1651/74/5 Lê Văn Lương",
+    "address": "1651/74/5 Lê Văn Lương, Xã Nhơn Đức, H. Nhà Bè, TP.HCM",
+    "area": "Nhơn Đức",
+    "price": 3000000,
+    "size": 35,
+    "type": "Căn hộ mini / Cao cấp",
+    "gender": "Nam/Nữ",
+    "ac": "Có",
+    "wifi": "Miễn phí",
+    "wc": "Riêng",
+    "parking": "Miễn phí",
+    "utilities": "Điện 3.5k/kWh, nước 100k/người. Máy lạnh, tủ lạnh, giường, nệm, tủ, kệ bếp, máy giặt chung free, khóa vân tay, sân phơi rộng",
+    "trust": "Tốt",
+    "rating": "—",
+    "reviews": "Tin chính chủ",
+    "distance": "~2.5 km",
+    "time": "~5 phút xe máy",
+    "route": "https://www.google.com/maps/dir/?api=1&destination=1651%2F74%20L%C3%AA%20V%C4%83n%20L%C6%B0%C6%A1ng%2C%20Nh%C6%A1n%20%C4%90%E1%BB%A9c%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh",
+    "notes": "Cách ĐH Mở CS3 5 phút chạy xe. Cửa sổ thoáng mát, giờ giấc tự do, sân thượng tổ chức tiệc thoải mái.",
+    "status": "Giá công khai - Phòng mới",
+    "source": "Phongtro123 / Muonnha",
+    "url": "https://phongtro123.com/phong-tro-cho-thue-day-du-noi-that-duong-le-van-luong-nha-be-pr664470.html"
+  },
+  {
+    "name": "Phòng trọ 1697/94A Lê Văn Lương",
+    "address": "Hẻm 1697/94A Lê Văn Lương, Nhơn Đức, TP.HCM",
+    "area": "Nhơn Đức / Hiệp Phước",
+    "price": 1300000,
+    "size": 15,
+    "type": "Phòng có gác",
+    "gender": "Nam/Nữ",
+    "ac": "Chưa rõ",
+    "wifi": "Có",
+    "wc": "Riêng",
+    "parking": "Có",
+    "utilities": "Điện, nước máy, Wi‑Fi",
+    "trust": "Khá",
+    "rating": "—",
+    "reviews": "Tin đăng",
+    "distance": "~2 km",
+    "time": "~5–7 phút",
+    "route": "https://www.google.com/maps/dir/?api=1&destination=1697%2F94A%20L%C3%AA%20V%C4%83n%20L%C6%B0%C6%A1ng%2C%20Nh%C6%A1n%20%C4%90%E1%BB%A9c%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh",
+    "notes": "Phòng 15 m², gác lửng, WC riêng, sân chung ~70 m², hẻm nhựa 6 m; sạch, thoáng, cao ráo, có cổng sân.",
+    "status": "Giá công khai - Cần xác nhận",
+    "source": "Batdongsan",
+    "url": "https://batdongsan.com.vn/cho-thue-nha-tro-phong-tro-duong-le-van-luong-xa-nhon-duc-76/cho-15m2-hem-1697-luong-pr41833215"
+  },
+  {
+    "name": "Phòng trọ 1697/107 Lê Văn Lương",
+    "address": "Hẻm 1697/107 Lê Văn Lương, Nhơn Đức, TP.HCM",
+    "area": "Nhơn Đức",
+    "price": 1000000,
+    "size": 20,
+    "type": "Phòng sinh viên",
+    "gender": "Nữ",
+    "ac": "Có",
+    "wifi": "Miễn phí",
+    "wc": "Riêng",
+    "parking": "Miễn phí",
+    "utilities": "Điện 4.000đ/kWh; nước 30.000đ/m³; rác & Wi‑Fi miễn phí",
+    "trust": "Khá",
+    "rating": "—",
+    "reviews": "Tin đăng",
+    "distance": "~2 km",
+    "time": "~5–7 phút",
+    "route": "https://www.google.com/maps/dir/?api=1&destination=1697%2F107%20L%C3%AA%20V%C4%83n%20L%C6%B0%C6%A1ng%2C%20Nh%C6%A1n%20%C4%90%E1%BB%A9c%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh",
+    "notes": "Có máy lạnh, bếp, TV, tủ lạnh, máy giặt, sân thượng, vườn; an ninh, ưu tiên nữ sinh viên.",
+    "status": "Giá siêu tốt - Cần hỏi phòng",
+    "source": "Nhà Tốt",
+    "url": "https://www.nhatot.com/thue-bat-dong-san-huyen-nha-be-tp-ho-chi-minh/127299732.htm"
+  },
+  {
+    "name": "Phòng trọ 489/17 Nguyễn Văn Tạo",
+    "address": "489/17 Nguyễn Văn Tạo, Xã Long Thới / Hiệp Phước, H. Nhà Bè",
+    "area": "Hiệp Phước / Long Thới",
+    "price": 1500000,
+    "size": 20,
+    "type": "Phòng gác cao 1m8",
+    "gender": "Nam/Nữ",
+    "ac": "Chưa rõ",
+    "wifi": "Miễn phí",
+    "wc": "Riêng",
+    "parking": "Miễn phí",
+    "utilities": "Điện 3.5k/kWh, nước 20k/m³, rác 30k. Khóa vân tay, free wifi/xe, lau dọn hành lang hằng tuần",
+    "trust": "Tốt",
+    "rating": "Chính thức",
+    "reviews": "Nguồn ĐH Mở & Phongtro123",
+    "distance": "~3.5 km",
+    "time": "~7–9 phút",
+    "route": "https://www.google.com/maps/dir/?api=1&destination=489%2F17%20Nguy%E1%BB%85n%20V%C4%83n%20T%E1%BA%A1o%2C%20Hi%E1%BB%87p%20Ph%C6%B0%E1%BB%9Bc%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh",
+    "notes": "Mặt tiền hẻm 6m, gần chợ & Bách Hóa Xanh. Giá dao động 1,5tr - 1,8tr/tháng tùy tầng.",
+    "status": "Đã công khai giá",
+    "source": "nhatro.ou.edu.vn / Phongtro123",
+    "url": "https://phongtro123.com/phong-tro-kcn-hiep-phuoc-gfn-dai-hoc-mo-pr649724.html"
+  },
+  {
+    "name": "Phòng trọ 1651/56 Lê Văn Lương",
+    "address": "1651/56 Lê Văn Lương, Xã Nhơn Đức, H. Nhà Bè, TP.HCM",
+    "area": "Nhơn Đức",
+    "price": 2300000,
+    "size": 15,
+    "type": "Phòng có gác",
+    "gender": "Nam/Nữ",
+    "ac": "Chưa rõ",
+    "wifi": "Có",
+    "wc": "Riêng",
+    "parking": "Có",
+    "utilities": "Phòng sạch mát, gác lửng, WC riêng, hẻm nhựa rộng rãi",
+    "trust": "Khá",
+    "rating": "—",
+    "reviews": "Tin đăng",
+    "distance": "~2.5 km",
+    "time": "~5–6 phút",
+    "route": "https://www.google.com/maps/dir/?api=1&destination=1651%2F56%20L%C3%AA%20V%C4%83n%20L%C6%B0%C6%A1ng%2C%20Nh%C6%A1n%20%C4%90%E1%BB%A9c%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh",
+    "notes": "Vị trí đẹp trên trục Lê Văn Lương, thuận tiện di chuyển tới ĐH Mở CS3.",
+    "status": "Giá công khai",
+    "source": "Batdongsan",
+    "url": "https://batdongsan.com.vn/cho-thue-nha-tro-phong-tro-duong-le-van-luong-xa-nhon-duc-76/cho-tai-1651-56-2-3-trieu-15m2-gia-cuc-chat-chi-voi-pr45300492"
+  },
+  {
+    "name": "Phòng trọ 2054/11/5 Lê Văn Lương",
+    "address": "2054/11/5 Lê Văn Lương, Xã Nhơn Đức, H. Nhà Bè, TP.HCM",
+    "area": "Nhơn Đức",
+    "price": 2500000,
+    "size": 15,
+    "type": "Phòng có gác",
+    "gender": "Nam/Nữ",
+    "ac": "Chưa rõ",
+    "wifi": "Có",
+    "wc": "Riêng",
+    "parking": "Miễn phí",
+    "utilities": "Điện 4k/kWh, nước 25k/m³. Không chung chủ, giờ giấc tự do, WC riêng",
+    "trust": "Khá",
+    "rating": "—",
+    "reviews": "Tin đăng",
+    "distance": "~3 km",
+    "time": "~6–7 phút",
+    "route": "https://www.google.com/maps/dir/?api=1&destination=2054%2F11%2F5%20L%C3%AA%20V%C4%83n%20L%C6%B0%C6%A1ng%2C%20Nh%C6%A1n%20%C4%90%E1%BB%A9c%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh",
+    "notes": "Cách ĐH Mở CS3 khoảng 3km, phòng thoáng mát gần cầu Rạch Dơi.",
+    "status": "Giá công khai",
+    "source": "Guland / Muonnha",
+    "url": "https://guland.vn/post/cho-thue-phong-tro-2054115-le-van-luong-xa-nhon-duc-huyen-nha-be-2144938"
+  },
+  {
+    "name": "Nhà trọ Anh Mỹ (1592A Lê Văn Lương)",
+    "address": "1592A Lê Văn Lương, Xã Nhơn Đức / Hiệp Phước, H. Nhà Bè",
+    "area": "Hiệp Phước / Nhơn Đức",
+    "price": 1800000,
+    "size": 12,
+    "type": "Phòng trọ sinh viên",
+    "gender": "Nam/Nữ",
+    "ac": "Chưa rõ",
+    "wifi": "Có",
+    "wc": "Riêng",
+    "parking": "Có",
+    "utilities": "Điện nước giá dân, an ninh, chủ trọ thân thiện",
+    "trust": "Tốt",
+    "rating": "4,6/5",
+    "reviews": "22 đánh giá",
+    "distance": "~2.5 km",
+    "time": "~6 phút xe máy",
+    "route": "https://www.google.com/maps/dir/?api=1&destination=1592A%20L%C3%AA%20V%C4%83n%20L%C6%B0%C6%A1ng%2C%20Hi%E1%BB%87p%20Ph%C6%B0%E1%BB%9Bc%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh",
+    "notes": "Có trong danh sách đối tác tư vấn trọ chính thức ĐH Mở TP.HCM.",
+    "status": "Đã xác minh uy tín",
+    "source": "Google Maps / nhatro.ou.edu.vn",
+    "url": "http://nhatro.ou.edu.vn/danh-sach/nhatro-cho-thue"
+  },
+  {
+    "name": "Phòng trọ 522 Nguyễn Văn Tạo",
+    "address": "522 Nguyễn Văn Tạo, Xã Hiệp Phước, H. Nhà Bè, TP.HCM",
+    "area": "Hiệp Phước",
+    "price": 2500000,
+    "size": 15,
+    "type": "Phòng gác lửng",
+    "gender": "Nam/Nữ",
+    "ac": "Chưa rõ",
+    "wifi": "Có",
+    "wc": "Riêng",
+    "parking": "Có",
+    "utilities": "Gác lửng rộng, khu bếp + WC riêng, tủ quần áo lớn, cửa sổ lấy sáng",
+    "trust": "Khá",
+    "rating": "—",
+    "reviews": "Tin đăng",
+    "distance": "~4 km",
+    "time": "~8 phút xe máy",
+    "route": "https://www.google.com/maps/dir/?api=1&destination=522%20Nguy%E1%BB%85n%20V%C4%83n%20T%E1%BA%A1o%2C%20Hi%E1%BB%87p%20Ph%C6%B0%E1%BB%9Bc%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh",
+    "notes": "Khu vực yên tĩnh, an ninh tốt, gần Bách Hóa Xanh và tuyến chính về trường.",
+    "status": "Giá công khai",
+    "source": "Muonnha",
+    "url": "https://muonnha.com.vn/cho-thue-nha-tro-phong-tro-xa-hiep-phuoc/cho-thue-phong-tro-gac-lung-moi-dep-522-nguyen-van-tao-nha-be-2-pr2774626.html"
+  },
+  {
+    "name": "Phòng trọ 541/1 Nguyễn Văn Tạo",
+    "address": "Hẻm 541/1 Nguyễn Văn Tạo, Xã Long Thới / Hiệp Phước, H. Nhà Bè",
+    "area": "Hiệp Phước / Long Thới",
+    "price": 1200000,
+    "size": 20,
+    "type": "Phòng có gác",
+    "gender": "Nam/Nữ",
+    "ac": "Chưa rõ",
+    "wifi": "Có",
+    "wc": "Riêng",
+    "parking": "Có",
+    "utilities": "Sân rộng, thoáng mát, không giới hạn giờ giấc, WC riêng, camera an ninh, cho nuôi thú cưng",
+    "trust": "Khá",
+    "rating": "—",
+    "reviews": "Tin đăng",
+    "distance": "~4.5 km",
+    "time": "~9 phút xe máy",
+    "route": "https://www.google.com/maps/dir/?api=1&destination=541%2F1%20Nguy%E1%BB%85n%20V%C4%83n%20T%E1%BA%A1o%2C%20Hi%E1%BB%87p%20Ph%C6%B0%E1%BB%9Bc%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh",
+    "notes": "Mức giá cực rẻ từ 1,2tr - 2,0tr/tháng. Không gian thoáng đãng.",
+    "status": "Giá công khai",
+    "source": "Lozido / Batdongsan",
+    "url": "https://lozido.com/thue-phong-tro-huyen-nha-be-ho-chi-minh/1806.html"
+  },
+  {
+    "name": "Phòng trọ KDC Gia Long Nguyễn Văn Tạo",
+    "address": "KDC Gia Long, Nguyễn Văn Tạo, Xã Nhơn Đức / Long Thới, H. Nhà Bè",
+    "area": "Nguyễn Văn Tạo",
+    "price": 2500000,
+    "size": 18,
+    "type": "Phòng mới 100%",
+    "gender": "Nam/Nữ",
+    "ac": "Chưa rõ",
+    "wifi": "Có",
+    "wc": "Riêng",
+    "parking": "Có",
+    "utilities": "Phòng mới xây 100%, an ninh cao, quy hoạch hạ tầng đồng bộ",
+    "trust": "Khá",
+    "rating": "—",
+    "reviews": "Tin đăng",
+    "distance": "~3.2 km",
+    "time": "~6–8 phút",
+    "route": "https://www.google.com/maps/dir/?api=1&destination=Khu+dan+cu+Gia+Long+Nha+Be",
+    "notes": "Khu dân cư văn minh, đường rộng 8m, di chuyển về ĐH Mở CS3 rất thuận tiện.",
+    "status": "Giá công khai",
+    "source": "Lozido",
+    "url": "https://lozido.com/thue-phong-tro-huyen-nha-be-ho-chi-minh/1806.html"
+  },
+  {
+    "name": "Phòng trọ Căn hộ Mini 368 Đào Sư Tích",
+    "address": "368 Đào Sư Tích, Xã Phước Lộc, H. Nhà Bè, TP.HCM",
+    "area": "Đào Sư Tích",
+    "price": 2800000,
+    "size": 20,
+    "type": "Căn hộ mini",
+    "gender": "Nam/Nữ",
+    "ac": "Chưa rõ",
+    "wifi": "Có",
+    "wc": "Riêng",
+    "parking": "Có",
+    "utilities": "Dạng căn hộ mini, WC riêng nội bộ, điện 3.5k/kWh, nước 25k/m³, không chung chủ",
+    "trust": "Khá",
+    "rating": "—",
+    "reviews": "Tin đăng",
+    "distance": "~6.5 km",
+    "time": "~14–16 phút",
+    "route": "https://www.google.com/maps/dir/?api=1&destination=368%20%C4%90%C3%A0o%20S%C6%B0%20T%C3%ADch%2C%20Nh%C3%A0%20B%C3%A8%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh",
+    "notes": "Khoảng giá 2,8tr - 3,4tr/tháng. Thiết kế hiện đại, an ninh khép kín.",
+    "status": "Giá công khai",
+    "source": "Nhà Tốt",
+    "url": "https://www.nhatot.com/thue-phong-tro-huyen-nha-be-tp-ho-chi-minh/132390689.htm"
+  },
+  {
+    "name": "Phòng trọ 1168/9 Lê Văn Lương (Phước Kiển)",
+    "address": "1168/9 Lê Văn Lương, Phước Kiển, H. Nhà Bè, TP.HCM",
+    "area": "Phước Kiển",
+    "price": 2500000,
+    "size": 20,
+    "type": "Phòng trọ sinh viên",
+    "gender": "Nam/Nữ",
+    "ac": "Có",
+    "wifi": "Có",
+    "wc": "Riêng",
+    "parking": "Có",
+    "utilities": "Điện nước chuẩn, phòng trang bị máy lạnh, sạch thoáng",
+    "trust": "Tốt",
+    "rating": "Chính thức",
+    "reviews": "Nguồn ĐH Mở",
+    "distance": "~7.5 km",
+    "time": "~15–18 phút",
+    "route": "https://www.google.com/maps/dir/?api=1&destination=1168%2F9%20L%C3%AA%20V%C4%83n%20L%C6%B0%C6%A1ng%2C%20Ph%C6%B0%E1%BB%9Bc%20Ki%E1%BB%83n%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh",
+    "notes": "Nằm trong danh sách hỗ trợ tìm nhà trọ cho sinh viên OU của Nhà trường.",
+    "status": "Đã xác minh qua ĐH Mở",
+    "source": "nhatro.ou.edu.vn",
+    "url": "http://nhatro.ou.edu.vn/danh-sach/nhatro-cho-thue"
+  },
+  {
+    "name": "Phòng trọ giá rẻ 1083C Lê Văn Lương",
+    "address": "1083C Lê Văn Lương, Phước Kiển, H. Nhà Bè, TP.HCM",
+    "area": "Phước Kiển",
+    "price": 1250000,
+    "size": 15,
+    "type": "Phòng trọ bình dân",
+    "gender": "Nam/Nữ",
+    "ac": "Không",
+    "wifi": "Có",
+    "wc": "Riêng",
+    "parking": "Có",
+    "utilities": "Phòng trọ bình dân, WC riêng, điện nước tính theo giá công cộng",
+    "trust": "Tốt",
+    "rating": "Chính thức",
+    "reviews": "Nguồn ĐH Mở",
+    "distance": "~8 km",
+    "time": "~16–20 phút",
+    "route": "https://www.google.com/maps/dir/?api=1&destination=1083C%20L%C3%AA%20V%C4%83n%20L%C6%B0%C6%A1ng%2C%20Ph%C6%B0%E1%BB%9Bc%20Ki%E1%BB%83n%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh",
+    "notes": "Giá siêu rẻ 1,25tr/tháng cho sinh viên cần tối ưu chi phí.",
+    "status": "Đã xác minh qua ĐH Mở",
+    "source": "nhatro.ou.edu.vn",
+    "url": "http://nhatro.ou.edu.vn/danh-sach/nhatro-cho-thue"
+  },
+  {
+    "name": "Nhà Trọ Năm Hà - Wealthy House Nhơn Đức",
+    "address": "1697/cuối Lê Văn Lương, Hiệp Phước / Nhơn Đức, TP.HCM",
+    "area": "Hiệp Phước / Nhơn Đức",
+    "price": null,
+    "size": null,
+    "type": "Nhà trọ",
+    "gender": "Nam/Nữ",
+    "ac": "Chưa rõ",
+    "wifi": "Có",
+    "wc": "Chưa rõ",
+    "parking": "Có",
+    "utilities": "Chưa có bảng giá niêm yết online",
+    "trust": "Tốt",
+    "rating": "4,8/5",
+    "reviews": "41 đánh giá",
+    "distance": "~2.5 km",
+    "time": "~6–8 phút",
+    "route": "https://www.google.com/maps/dir/?api=1&destination=1697%2Fcu%E1%BB%91i%20L%C3%AA%20V%C4%83n%20L%C6%B0%C6%A1ng%2C%20Hi%E1%BB%87p%20Ph%C6%B0%E1%BB%9Bc%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh",
+    "notes": "41 đánh giá Google, điểm số 4,8/5 xuất sắc. Nên liên hệ hỏi giá trực tiếp.",
+    "status": "Ưu tiên gọi hỏi giá",
+    "source": "Google Maps",
+    "url": ""
+  },
+  {
+    "name": "Phòng trọ sinh viên Ngọc Ánh",
+    "address": "Trục đường Lê Văn Lương, Hiệp Phước, TP.HCM",
+    "area": "Hiệp Phước",
+    "price": null,
+    "size": null,
+    "type": "Nhà trọ sinh viên",
+    "gender": "Nam/Nữ",
+    "ac": "Chưa rõ",
+    "wifi": "Có",
+    "wc": "Chưa rõ",
+    "parking": "Có",
+    "utilities": "Chưa tìm được bảng giá niêm yết online",
+    "trust": "Tốt",
+    "rating": "4,7/5",
+    "reviews": "28 đánh giá",
+    "distance": "~3 km",
+    "time": "~6–9 phút",
+    "route": "https://www.google.com/maps/dir/?api=1&destination=Ph%C3%B2ng%20tr%E1%BB%8D%20sinh%20vi%C3%AAn%20Ng%E1%BB%8Dc%20%C3%81nh%2C%20Hi%E1%BB%87p%20Ph%C6%B0%E1%BB%9Bc%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh",
+    "notes": "28 đánh giá Google, 4.7⭐; được đông đảo sinh viên quanh khu vực tìm thuê.",
+    "status": "Ưu tiên gọi hỏi giá",
+    "source": "Google Maps",
+    "url": ""
+  },
+  {
+    "name": "Nhà trọ Cây Bàng (Đường số 6)",
+    "address": "Đường số 6, Hiệp Phước, H. Nhà Bè, TP.HCM",
+    "area": "Hiệp Phước",
+    "price": 1000000,
+    "size": 15,
+    "type": "Nhà trọ bình dân",
+    "gender": "Nam/Nữ",
+    "ac": "Không",
+    "wifi": "Có",
+    "wc": "Riêng",
+    "parking": "Có",
+    "utilities": "Điện nước giá rẻ, phòng cơ bản 15m²",
+    "trust": "Khá",
+    "rating": "Chưa xác minh",
+    "reviews": "—",
+    "distance": "~3.5 km",
+    "time": "~8–10 phút",
+    "route": "https://www.google.com/maps/dir/?api=1&destination=Nh%C3%A0%20tr%E1%BB%8D%20C%C3%A2y%20B%C3%A0ng%2C%20Hi%E1%BB%87p%20Ph%C6%B0%E1%BB%9Bc%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh",
+    "notes": "Có thông tin phòng giá chỉ 1tr/tháng trên Đường số 6 Hiệp Phước.",
+    "status": "Cần gọi xác minh",
+    "source": "Phongtro123 / Google Maps",
+    "url": ""
+  },
+  {
+    "name": "Nhà trọ sinh viên 839/4/24 Lê Văn Lương",
+    "address": "839/4/24 Lê Văn Lương, H. Nhà Bè, TP.HCM",
+    "area": "Lê Văn Lương / Nhà Bè",
+    "price": null,
+    "size": null,
+    "type": "Phòng sinh viên",
+    "gender": "Nam/Nữ",
+    "ac": "Chưa rõ",
+    "wifi": "Có",
+    "wc": "Chưa rõ",
+    "parking": "Có",
+    "utilities": "Chưa có bảng giá niêm yết",
+    "trust": "Khá",
+    "rating": "3,7/5",
+    "reviews": "9 đánh giá",
+    "distance": "~7 km",
+    "time": "~15–18 phút",
+    "route": "https://www.google.com/maps/dir/?api=1&destination=839%2F4%2F24%20L%C3%AA%20V%C4%83n%20L%C6%B0%C6%A1ng%2C%20Nh%C3%A0%20B%C3%A8%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh",
+    "notes": "Có 9 đánh giá trên Google Maps, nằm trên trục Lê Văn Lương.",
+    "status": "Cần hỏi giá",
+    "source": "Google Maps",
+    "url": ""
+  },
+  {
+    "name": "Nhà Trọ GreenHouse",
+    "address": "839/7 Lê Văn Lương, H. Nhà Bè, TP.HCM",
+    "area": "Lê Văn Lương / Nhà Bè",
+    "price": null,
+    "size": null,
+    "type": "Nhà trọ",
+    "gender": "Nam/Nữ",
+    "ac": "Chưa rõ",
+    "wifi": "Có",
+    "wc": "Chưa rõ",
+    "parking": "Có",
+    "utilities": "Chưa có bảng giá niêm yết",
+    "trust": "Khá",
+    "rating": "4,5/5",
+    "reviews": "2 đánh giá",
+    "distance": "~7 km",
+    "time": "~15–18 phút",
+    "route": "https://www.google.com/maps/dir/?api=1&destination=839%2F7%20L%C3%AA%20V%C4%83n%20L%C6%B0%C6%A1ng%2C%20Nh%C3%A0%20B%C3%A8%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh",
+    "notes": "4,5⭐ từ Google Maps. Cần gọi trực tiếp xác minh phòng trống.",
+    "status": "Cần hỏi giá",
+    "source": "Google Maps",
+    "url": ""
+  },
+  {
+    "name": "Dãy Trọ 128 Ấp 5 Lê Văn Lương",
+    "address": "128 Ấp 5, Lê Văn Lương, H. Nhà Bè, TP.HCM",
+    "area": "Lê Văn Lương / Nhơn Đức",
+    "price": null,
+    "size": null,
+    "type": "Nhà trọ",
+    "gender": "Nam/Nữ",
+    "ac": "Chưa rõ",
+    "wifi": "Có",
+    "wc": "Chưa rõ",
+    "parking": "Có",
+    "utilities": "Chưa có bảng giá niêm yết",
+    "trust": "Khá",
+    "rating": "4,8/5",
+    "reviews": "4 đánh giá",
+    "distance": "~6 km",
+    "time": "~12–15 phút",
+    "route": "https://www.google.com/maps/dir/?api=1&destination=128%20%E1%BA%A5p%205%2C%20Nh%C3%A0%20B%C3%A8%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh",
+    "notes": "4,8⭐ đánh giá tốt trên Google Maps.",
+    "status": "Cần hỏi giá",
+    "source": "Google Maps",
+    "url": ""
+  },
+  {
+    "name": "Nhà Trọ Thu Vân",
+    "address": "915/92 Lê Văn Lương, H. Nhà Bè, TP.HCM",
+    "area": "Phước Kiển",
+    "price": null,
+    "size": null,
+    "type": "Nhà trọ",
+    "gender": "Nam/Nữ",
+    "ac": "Chưa rõ",
+    "wifi": "Có",
+    "wc": "Chưa rõ",
+    "parking": "Có",
+    "utilities": "Chưa có bảng giá niêm yết",
+    "trust": "Khá",
+    "rating": "4,5/5",
+    "reviews": "6 đánh giá",
+    "distance": "~8.5 km",
+    "time": "~18–22 phút",
+    "route": "https://www.google.com/maps/dir/?api=1&destination=92%20L%C3%AA%20V%C4%83n%20L%C6%B0%C6%A1ng%2C%20Nh%C3%A0%20B%C3%A8%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh",
+    "notes": "4,5⭐ từ 6 đánh giá Google Maps.",
+    "status": "Cần hỏi giá",
+    "source": "Google Maps",
+    "url": ""
+  },
+  {
+    "name": "Nhà Trọ Sen Vàng",
+    "address": "1017/58/1/9 Lê Văn Lương, Phước Kiển, H. Nhà Bè, TP.HCM",
+    "area": "Phước Kiển",
+    "price": null,
+    "size": null,
+    "type": "Nhà trọ",
+    "gender": "Nam/Nữ",
+    "ac": "Chưa rõ",
+    "wifi": "Có",
+    "wc": "Chưa rõ",
+    "parking": "Có",
+    "utilities": "Chưa có bảng giá niêm yết",
+    "trust": "Khá",
+    "rating": "4,2/5",
+    "reviews": "14 đánh giá",
+    "distance": "~8.5 km",
+    "time": "~18–22 phút",
+    "route": "https://www.google.com/maps/dir/?api=1&destination=1017%2F58%2F1%2F9%20L%C3%AA%20V%C4%83n%20L%C6%B0%C6%A1ng%2C%20Ph%C6%B0%E1%BB%9Bc%20Ki%E1%BB%83n%2C%20Nh%C3%A0%20B%C3%A8%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh",
+    "notes": "14 đánh giá Google Maps.",
+    "status": "Phương án dự phòng",
+    "source": "Google Maps",
+    "url": ""
+  },
+  {
+    "name": "Nhà Trọ Phước Lộc (427C Đào Sư Tích)",
+    "address": "427C Đào Sư Tích, Xã Phước Lộc, H. Nhà Bè, TP.HCM",
+    "area": "Đào Sư Tích",
+    "price": null,
+    "size": null,
+    "type": "Nhà trọ",
+    "gender": "Nam/Nữ",
+    "ac": "Chưa rõ",
+    "wifi": "Có",
+    "wc": "Chưa rõ",
+    "parking": "Có",
+    "utilities": "Chưa có bảng giá niêm yết",
+    "trust": "Chưa đủ dữ liệu",
+    "rating": "Chưa xác minh",
+    "reviews": "—",
+    "distance": "~7.5 km",
+    "time": "~16–20 phút",
+    "route": "https://www.google.com/maps/dir/?api=1&destination=427C%20%C4%90%C3%A0o%20S%C6%B0%20T%C3%ADch%2C%20Nh%C3%A0%20B%C3%A8%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh",
+    "notes": "Địa chỉ cụ thể trên đường Đào Sư Tích.",
+    "status": "Cần hỏi trực tiếp",
+    "source": "Thông tin địa điểm",
+    "url": ""
+  },
+  {
+    "name": "Nhà Trọ Phương Thu (409 Đào Sư Tích)",
+    "address": "409 Đào Sư Tích, Xã Phước Lộc, H. Nhà Bè, TP.HCM",
+    "area": "Đào Sư Tích",
+    "price": null,
+    "size": null,
+    "type": "Nhà trọ",
+    "gender": "Nam/Nữ",
+    "ac": "Chưa rõ",
+    "wifi": "Có",
+    "wc": "Chưa rõ",
+    "parking": "Có",
+    "utilities": "Chưa có bảng giá niêm yết",
+    "trust": "Chưa đủ dữ liệu",
+    "rating": "Chưa xác minh",
+    "reviews": "—",
+    "distance": "~7.5 km",
+    "time": "~16–20 phút",
+    "route": "https://www.google.com/maps/dir/?api=1&destination=409%20%C4%90%C3%A0o%20S%C6%B0%20T%C3%ADch%2C%20Nh%C3%A0%20B%C3%A8%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh",
+    "notes": "Trọ bình dân trục Đào Sư Tích.",
+    "status": "Cần hỏi trực tiếp",
+    "source": "Thông tin địa điểm",
+    "url": ""
+  },
+  {
+    "name": "Nhà Trọ Hiệp Phước (761 Nguyễn Văn Tạo)",
+    "address": "761 Nguyễn Văn Tạo, Hiệp Phước, H. Nhà Bè, TP.HCM",
+    "area": "Hiệp Phước",
+    "price": null,
+    "size": null,
+    "type": "Nhà trọ",
+    "gender": "Nam/Nữ",
+    "ac": "Chưa rõ",
+    "wifi": "Có",
+    "wc": "Chưa rõ",
+    "parking": "Có",
+    "utilities": "Chưa có bảng giá niêm yết",
+    "trust": "Thấp / cần kiểm tra",
+    "rating": "2,8/5",
+    "reviews": "4 đánh giá",
+    "distance": "~5 km",
+    "time": "~10–12 phút",
+    "route": "https://www.google.com/maps/dir/?api=1&destination=761%20Nguy%E1%BB%85n%20V%C4%83n%20T%E1%BA%A1o%2C%20Hi%E1%BB%87p%20Ph%C6%B0%E1%BB%9Bc%2C%20H%E1%BB%93%20Ch%C3%AD%20Minh",
+    "notes": "Đánh giá 2,8/5; nên ưu tiên chọn các dãy trọ khác trước.",
+    "status": "Không ưu tiên",
+    "source": "Google Maps",
+    "url": ""
+  }
+];
+
+const money = n => n == null ? "Chưa công bố" : new Intl.NumberFormat("vi-VN").format(n) + " đ";
+function cls(t) { return t === "Tốt" ? "good" : t === "Khá" ? "ok" : t.includes("Thấp") ? "bad" : "neutral"; }
+function kmNum(s) { const m = s.match(/([0-9.]+)(?:–([0-9.]+))?/); return m ? parseFloat(m[1]) : 999; }
+
+function render() {
+  const q = document.getElementById("q").value.toLowerCase().trim();
+  const p = Number(document.getElementById("price").value || 0);
+  const d = Number(document.getElementById("distance").value || 0);
+  const ac = document.getElementById("ac").value;
+  const wc = document.getElementById("wc").value;
+  const trust = document.getElementById("trust").value;
+
+  let arr = rooms.filter(r => {
+    const txt = Object.values(r).join(" ").toLowerCase();
+    return (!q || txt.includes(q)) &&
+           (!p || (r.price != null && r.price <= p)) &&
+           (!d || kmNum(r.distance) <= d) &&
+           (!ac || r.ac === ac) &&
+           (!wc || r.wc === wc) &&
+           (!trust || r.trust === trust);
+  }).sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
+
+  document.getElementById("count").textContent = arr.length;
+  document.getElementById("priced").textContent = arr.filter(r => r.price != null).length;
+  document.getElementById("reviews").textContent = arr.filter(r => r.reviews && r.reviews !== "—" && r.reviews !== "Tin đăng").length;
   
-  <div class="heart-container">
-    <div class="heart-text">pé chạm trái tym nhỏ pé nì của anh ik ^^</div>
-    <div class="heart"></div>
-  </div>
-  
-  <div class="letter">
-    <div class="letter-pattern"></div>
-    <div class="stamp"></div>
-    <div class="letter-content">
-      <div class="message" id="msg"></div>
-      <div class="small-flower" id="smallFlower">💐</div>
-    </div>
-  </div>
-  <div class="big-flower" id="bigFlower">💐</div>
+  const ps = arr.filter(r => r.price != null).map(r => r.price);
+  document.getElementById("min").textContent = ps.length ? money(Math.min(...ps)) : "—";
 
-  <script>
-    const falling = document.querySelector('.falling');
-    const heart = document.querySelector('.heart');
-    const heartContainer = document.querySelector('.heart-container');
-    const letter = document.querySelector('.letter');
-    const msgEl = document.getElementById('msg');
-    const smallFlower = document.getElementById('smallFlower');
-    const bigFlower = document.getElementById('bigFlower');
+  document.getElementById("body").innerHTML = arr.length ? arr.map(r => `<tr>
+    <td><div class="name">${r.name}</div><div class="muted">${r.rating} · ${r.reviews}</div></td>
+    <td>${r.address}</td>
+    <td class="price">${money(r.price)}</td>
+    <td>${r.size ? r.size + " m²" : "—"}</td>
+    <td class="distance">${r.distance}</td>
+    <td class="distance">${r.time}</td>
+    <td>${r.type}<br><span class="muted">${r.gender}</span></td>
+    <td>${r.ac}</td>
+    <td>${r.wifi}</td>
+    <td>${r.wc}</td>
+    <td>${r.parking}</td>
+    <td>${r.utilities}<br><span class="muted">${r.notes}</span></td>
+    <td><span class="badge ${cls(r.trust)}">${r.trust}</span></td>
+    <td>${r.status}</td>
+    <td>
+      <a class="btn" target="_blank" rel="noopener" href="${r.route}">📍 Chỉ đường</a>
+      ${r.url ? `<br><a class="muted" target="_blank" rel="noopener" href="${r.url}">Nguồn tin</a>` : ""}
+    </td>
+  </tr>`).join("") : `<tr><td colspan="15" style="text-align:center;padding:35px;color:#687386">Không có kết quả phù hợp với bộ lọc.</td></tr>`;
+}
 
-    let isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+function resetAll() {
+  ["q", "price", "distance", "ac", "wc", "trust"].forEach(id => document.getElementById(id).value = "");
+  render();
+}
 
-    // Sự kiện cho mobile - touchstart
-    heart.addEventListener('touchstart', (e) => {
-      e.preventDefault();
-      handleHeartClick();
-    });
-
-    // Sự kiện cho desktop - click
-    heart.addEventListener('click', () => {
-      handleHeartClick();
-    });
-    
-    const audio = document.getElementById('backgroundMusic');
-
-    function handleHeartClick() {
-      audio.play().catch(error => console.log('Lỗi phát nhạc:', error));
-      heart.classList.add('fly-up');
-      heartContainer.style.opacity = '0';
-      setTimeout(() => {
-        heart.style.display = 'none';
-        heartContainer.style.display = 'none';
-        letter.classList.add('show');
-        typeWriter();
-      }, 1000);
-    }
-
-    // tạo hiệu ứng tim / hoa rơi
-    function createFalling() {
-      const petal = document.createElement('div');
-      petal.classList.add('petal');
-      petal.innerText = Math.random() > 0.5 ? '💖' : '🌸';
-      petal.style.left = Math.random() * 100 + 'vw';
-      petal.style.animationDuration = (5 + Math.random() * 5) + 's';
-      falling.appendChild(petal);
-      setTimeout(() => petal.remove(), 10000);
-    }
-    setInterval(createFalling, 300);
-
-    // typing effect
-    const fullMessage = 
-`pé oiiiiii
-anh gửi pé dừa đúng qua ngày 20/10 lun neee:>
-
-anh chúc pé mãi xin đẹppp mãi dthwwww cuteee😘 học giỏi đậu NV 1 nhoaaaa
-cũng đừng quên chăm sóc sức khỏe của mình nhớ ngủ sớm ăn uống đầy đủ uống nhìu nước nhoaa
-hog cố học mà hại sức khỏe nhoaa (lướt xuống nxx)
-
-anh yêu pé cực nhìu lúm lunnnnnnnn thwwww pé siu nhìu lúm lunnnnnnn ❤
-
-huhu anh mún gặp pé ngày nì lúm để tặng pé đóa hoa^^
-hui pé nhận đỡ bóa hoa online nì nhoa:>
-`;
-
-    let i = 0;
-    let typingComplete = false;
-
-    function typeWriter() {
-      if (i < fullMessage.length) {
-        msgEl.innerHTML += fullMessage.charAt(i);
-        i++;
-        setTimeout(typeWriter, 50);
-      } else {
-        typingComplete = true;
-        // Hiện đóa hoa nhỏ sau khi viết thư xong
-        setTimeout(() => {
-          smallFlower.classList.add('show');
-        }, 500);
-      }
-    }
-
-    // Tạo hiệu ứng pháo hoa
-    function createFirework(x, y) {
-      for (let i = 0; i < 50; i++) {
-        const firework = document.createElement('div');
-        firework.classList.add('firework');
-        
-        // Màu sắc ngẫu nhiên
-        const colors = ['#ff4d6d', '#ff8fa3', '#ffb3c1', '#ffccd5', '#ff758f', '#ff477e'];
-        const color = colors[Math.floor(Math.random() * colors.length)];
-        firework.style.backgroundColor = color;
-        
-        // Vị trí ban đầu
-        firework.style.left = x + 'px';
-        firework.style.top = y + 'px';
-        
-        // Chuyển động ngẫu nhiên
-        const angle = Math.random() * Math.PI * 2;
-        const velocity = 2 + Math.random() * 3;
-        const vx = Math.cos(angle) * velocity;
-        const vy = Math.sin(angle) * velocity;
-        
-        document.body.appendChild(firework);
-        
-        // Animation
-        let posX = x;
-        let posY = y;
-        let opacity = 1;
-        
-        const animate = () => {
-          posX += vx;
-          posY += vy;
-          opacity -= 0.02;
-          
-          firework.style.left = posX + 'px';
-          firework.style.top = posY + 'px';
-          firework.style.opacity = opacity;
-          
-          if (opacity > 0) {
-            requestAnimationFrame(animate);
-          } else {
-            firework.remove();
-          }
-        };
-        
-        animate();
-      }
-    }
-
-    // Khi click vào đóa hoa nhỏ
-    smallFlower.addEventListener('click', () => {
-      if (!typingComplete) return;
-      
-      // Ẩn lá thư và hoa nhỏ
-      letter.style.opacity = '0';
-      letter.style.transform = 'translateY(50px) scale(0.9)';
-      smallFlower.classList.remove('show');
-      
-      // Hiện đóa hoa lớn
-      setTimeout(() => {
-        bigFlower.classList.add('show');
-        
-        // Tạo hiệu ứng pháo hoa
-        for (let i = 0; i < 10; i++) {
-          setTimeout(() => {
-            const x = Math.random() * window.innerWidth;
-            const y = Math.random() * window.innerHeight;
-            createFirework(x, y);
-          }, i * 200);
-        }
-      }, 500);
-    });
-
-    // Sự kiện touch cho mobile
-    smallFlower.addEventListener('touchstart', (e) => {
-      e.preventDefault();
-      if (!typingComplete) return;
-      
-      // Ẩn lá thư và hoa nhỏ
-      letter.style.opacity = '0';
-      letter.style.transform = 'translateY(50px) scale(0.9)';
-      smallFlower.classList.remove('show');
-      
-      // Hiện đóa hoa lớn
-      setTimeout(() => {
-        bigFlower.classList.add('show');
-        
-        // Tạo hiệu ứng pháo hoa
-        for (let i = 0; i < 10; i++) {
-          setTimeout(() => {
-            const x = Math.random() * window.innerWidth;
-            const y = Math.random() * window.innerHeight;
-            createFirework(x, y);
-          }, i * 200);
-        }
-      }, 500);
-    });
-
-    // Cho phép click bất kỳ đâu trên màn hình để hiện hoa lớn (sau khi đã có hoa nhỏ)
-    document.addEventListener('click', (e) => {
-      if (typingComplete && smallFlower.classList.contains('show')) {
-        const x = e.clientX;
-        const y = e.clientY;
-        createFirework(x, y);
-      }
-    });
-
-    // Sự kiện touch cho mobile
-    document.addEventListener('touchstart', (e) => {
-      if (typingComplete && smallFlower.classList.contains('show')) {
-        const touch = e.touches[0];
-        const x = touch.clientX;
-        const y = touch.clientY;
-        createFirework(x, y);
-      }
-    });
-  </script>
+["q", "price", "distance", "ac", "wc", "trust"].forEach(id => document.getElementById(id).addEventListener("input", render));
+render();
+</script>
 </body>
 </html>
